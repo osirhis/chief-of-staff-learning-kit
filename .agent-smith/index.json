@@ -1,0 +1,173 @@
+{
+  "schemaVersion": "2.0",
+  "topology": "marketplace",
+  "targets": [
+    "claude",
+    "codex"
+  ],
+  "canonicalPaths": {
+    "skills": "plugins/chief-of-staff-learning-kit/skills",
+    "index": ".agent-smith/index.json"
+  },
+  "lastUpdated": "2026-12-08T18:45:06Z",
+  "components": [
+    {
+      "id": "skill:cos-diario",
+      "type": "skill",
+      "name": "cos-diario",
+      "canonicalPath": "plugins/chief-of-staff-learning-kit/skills/cos-diario/SKILL.md",
+      "description": "Escreve o diário de bordo de uma sessão de trabalho com o Chief of Staff",
+      "plugin": "chief-of-staff-learning-kit"
+    },
+    {
+      "id": "skill:cos-friccoes",
+      "type": "skill",
+      "name": "cos-friccoes",
+      "canonicalPath": "plugins/chief-of-staff-learning-kit/skills/cos-friccoes/SKILL.md",
+      "description": "Registra ou atualiza uma fricção do Chief of Staff quando algo não sai como esperado",
+      "plugin": "chief-of-staff-learning-kit"
+    },
+    {
+      "id": "skill:cos-governanca",
+      "type": "skill",
+      "name": "cos-governanca",
+      "canonicalPath": "plugins/chief-of-staff-learning-kit/skills/cos-governanca/SKILL.md",
+      "description": "Conduz a governança das fricções do Chief of Staff",
+      "plugin": "chief-of-staff-learning-kit"
+    },
+    {
+      "id": "skill:cos-setup-aprendizado",
+      "type": "skill",
+      "name": "cos-setup-aprendizado",
+      "canonicalPath": "plugins/chief-of-staff-learning-kit/skills/cos-setup-aprendizado/SKILL.md",
+      "description": "Prepara o Chief of Staff para aprender com o uso, numa pasta local (ChatGPT/Codex, Claude Code) ou num projeto do claude.ai",
+      "plugin": "chief-of-staff-learning-kit"
+    },
+    {
+      "id": "skill:cos-sonhar",
+      "type": "skill",
+      "name": "cos-sonhar",
+      "canonicalPath": "plugins/chief-of-staff-learning-kit/skills/cos-sonhar/SKILL.md",
+      "description": "Roda o dreaming do Chief of Staff",
+      "plugin": "chief-of-staff-learning-kit"
+    },
+    {
+      "id": "script:build-claude-zips",
+      "type": "script",
+      "name": "build-claude-zips",
+      "canonicalPath": "scripts/build-claude-zips.sh",
+      "description": "Gera os ZIPs por skill para o claude.ai em dist/claude-ai/ e confere drift com --check"
+    }
+  ],
+  "adapters": [
+    {
+      "componentId": "skill:cos-diario",
+      "harness": "claude",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-diario/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-diario"
+    },
+    {
+      "componentId": "skill:cos-diario",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-diario/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-diario"
+    },
+    {
+      "componentId": "skill:cos-friccoes",
+      "harness": "claude",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-friccoes/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-friccoes"
+    },
+    {
+      "componentId": "skill:cos-friccoes",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-friccoes/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-friccoes"
+    },
+    {
+      "componentId": "skill:cos-governanca",
+      "harness": "claude",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-governanca/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-governanca"
+    },
+    {
+      "componentId": "skill:cos-governanca",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-governanca/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-governanca"
+    },
+    {
+      "componentId": "skill:cos-setup-aprendizado",
+      "harness": "claude",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-setup-aprendizado/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-setup-aprendizado"
+    },
+    {
+      "componentId": "skill:cos-setup-aprendizado",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-setup-aprendizado/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-setup-aprendizado"
+    },
+    {
+      "componentId": "skill:cos-sonhar",
+      "harness": "claude",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-sonhar/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-sonhar"
+    },
+    {
+      "componentId": "skill:cos-sonhar",
+      "harness": "codex",
+      "status": "shared",
+      "path": "plugins/chief-of-staff-learning-kit/skills/cos-sonhar/SKILL.md",
+      "sourcePath": "plugins/chief-of-staff-learning-kit/skills/cos-sonhar"
+    },
+    {
+      "componentId": "script:build-claude-zips",
+      "harness": "claude",
+      "status": "shared",
+      "path": "scripts/build-claude-zips.sh"
+    },
+    {
+      "componentId": "script:build-claude-zips",
+      "harness": "codex",
+      "status": "shared",
+      "path": "scripts/build-claude-zips.sh"
+    }
+  ],
+  "gaps": [],
+  "marketplaces": [
+    {
+      "harness": "claude",
+      "manifestPath": ".claude-plugin/marketplace.json",
+      "plugins": [
+        {
+          "name": "chief-of-staff-learning-kit",
+          "sourceType": "local",
+          "path": "plugins/chief-of-staff-learning-kit",
+          "managed": true
+        }
+      ]
+    },
+    {
+      "harness": "codex",
+      "manifestPath": ".agents/plugins/marketplace.json",
+      "plugins": [
+        {
+          "name": "chief-of-staff-learning-kit",
+          "sourceType": "local",
+          "path": "plugins/chief-of-staff-learning-kit",
+          "managed": true
+        }
+      ]
+    }
+  ]
+}

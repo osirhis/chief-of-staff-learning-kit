@@ -10,9 +10,38 @@ faz o mesmo com o Chief of Staff: transforma o que aconteceu na semana em
 contexto durável. **Lembrar toda semana, esquecer todo mês.**
 
 **O dreaming só propõe.** Durante a execução, a única escrita permitida é o
-arquivo do sonho em `sonhos/`. Quem aprova é a pessoa, numa conversa depois.
+arquivo do sonho em `sonhos/` (e a linha dele em `sonhos/index.md`). Na entrega
+manual, o sonho é entregue inteiro para a pessoa subir. Quem aprova é a pessoa, numa conversa depois.
 
 Esta skill tem dois modos: **sonhar** e **revisar o sonho**.
+
+## Onde ficam os arquivos
+
+O Chief of Staff pode morar em dois lugares, e esta skill funciona nos dois:
+
+- **Pasta local** (ChatGPT/Codex, Claude Code ou app desktop com pasta
+  conectada): a área de trabalho tem `AGENTS.md` ou `CLAUDE.md`, o mandato
+  (`mandato.md`, ou dentro do `AGENTS.md`/`CLAUDE.md`) e as pastas do kit na
+  raiz: `friccoes/`, `diario/` e `sonhos/`.
+- **Projeto do claude.ai**: o mapa mora nos documentos do projeto, o mandato é
+  `parceria/mandato.md` e as pastas do kit ficam dentro de `parceria/`:
+  `parceria/friccoes/`, `parceria/diario/` e `parceria/sonhos/`. Use sempre o
+  caminho completo e não crie pastas fora de `parceria/`.
+
+Se o mandato tiver a linha `Pastas do kit:`, ela vale sobre as regras acima.
+Se a conversa não estiver nem numa pasta nem num projeto com o mapa, não grave
+em lugar nenhum: peça para a pessoa abrir a conversa no projeto ou na pasta do
+Chief of Staff.
+Neste texto, `friccoes/`, `diario/` e `sonhos/` significam a pasta
+correspondente do ambiente.
+
+**Como gravar.** Na pasta local, grave os arquivos normalmente. No projeto,
+siga a linha `Local do mapa:` do mandato. Com `documentos do projeto`, crie ou
+edite o documento diretamente, com o caminho completo. Com `entrega manual`, ou
+se a gravação falhar, escreva "não salvo: crie (ou substitua) o arquivo X por
+este conteúdo" e entregue cada arquivo inteiro, todos juntos no fim da
+resposta; lembre que a versão antiga deve ser apagada antes de subir a nova.
+**Nunca diga que gravou o que não gravou.**
 
 ## Modo 1 — Sonhar
 
@@ -50,7 +79,7 @@ Esta skill tem dois modos: **sonhar** e **revisar o sonho**.
 
 ### Onde entregar
 
-Crie `sonhos/AAAA-MM-DD.md` (crie a pasta se faltar):
+Crie `sonhos/AAAA-MM-DD.md` na pasta do ambiente (crie a pasta se faltar):
 
 ```markdown
 # Sonho de AAAA-MM-DD
@@ -84,7 +113,8 @@ Atualize `sonhos/index.md` com uma linha para o sonho, se o índice existir.
   pessoas, valores, etc.).
 
 Ao terminar, diga em até cinco linhas: quantas propostas, as duas mais
-importantes, fontes que falharam e o caminho do arquivo.
+importantes, fontes que falharam e o caminho do arquivo (na entrega
+manual, "não salvo" e o arquivo inteiro).
 
 ## Modo 2 — Revisar o sonho
 

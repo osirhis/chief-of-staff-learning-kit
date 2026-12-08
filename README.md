@@ -12,6 +12,14 @@ Decisions).
 | `cos-diario` | Ao fim de uma sessão com produção significativa, registra o que foi feito, decidido e aprendido. |
 | `cos-sonhar` | Dreaming semanal: lê o diário, as fricções e as fontes da semana e propõe atualizações de contexto. Lembra toda semana, esquece todo mês. Só propõe; quem aprova é você. |
 
+Funciona em dois lugares:
+
+- **Pasta local** (ChatGPT/Codex ou Claude Code): o mapa do Chief of Staff
+  mora numa pasta do computador, com `AGENTS.md` ou `CLAUDE.md`.
+- **Projeto do claude.ai** (nuvem): o mapa mora nos documentos do projeto, com
+  `parceria/mandato.md`. As pastas do kit ficam dentro de `parceria/`, e as
+  instruções do projeto não precisam mudar.
+
 ## Como os hábitos se encaixam
 
 1. No dia a dia, algo sai errado → **fricção** registrada.
@@ -22,7 +30,7 @@ Decisions).
 5. Quando você aprova o mesmo tipo de coisa várias vezes, a regra vai para a
    **jurisprudência** do mandato, e o Chief of Staff ganha autonomia ali.
 
-Tudo fica na pasta da sua área de trabalho. O kit não envia dados para lugar
+Tudo fica na pasta da sua área de trabalho ou nos documentos do seu projeto. O kit não envia dados para lugar
 nenhum e não altera o seu mandato sem sua confirmação.
 
 ## Instalar
@@ -50,17 +58,38 @@ Para receber atualizações automaticamente: em `/plugin`, aba **Marketplaces**,
 selecione `chief-of-staff-learning` e ative **Enable auto-update**. Sem isso,
 atualize com `/plugin marketplace update chief-of-staff-learning`.
 
+### Claude (projeto do claude.ai, na nuvem)
+
+As skills entram uma a uma, como arquivo ZIP. É preciso estar com a execução de
+código ligada na sua conta.
+
+1. Baixe os cinco arquivos de [`dist/claude-ai/`](dist/claude-ai/):
+   `cos-setup-aprendizado.zip`, `cos-friccoes.zip`, `cos-governanca.zip`,
+   `cos-diario.zip` e `cos-sonhar.zip`.
+2. No [claude.ai](https://claude.ai), vá em **Customizar → Skills**, clique em
+   **+** → **Criar skill** → **Enviar uma skill** e envie um ZIP. Repita para
+   os cinco. Não descompacte os arquivos.
+3. Para atualizar, apague a skill antiga e envie o ZIP novo.
+
+Quem mantém o kit: depois de mudar uma skill, rode
+`scripts/build-claude-zips.sh` e faça commit de `dist/claude-ai/`. Antes de
+publicar, `scripts/build-claude-zips.sh --check` confere se os ZIPs estão em
+dia e se o bloco "Onde ficam os arquivos" é igual nas quatro skills.
+
 ## Depois de instalar
 
-Abra uma conversa com o seu Chief of Staff, na pasta da área de trabalho dele, e
-peça:
+Abra uma conversa com o seu Chief of Staff, na pasta da área de trabalho dele
+ou **dentro do projeto** dele no claude.ai, e peça:
 
 > Configure o aprendizado do meu Chief of Staff.
 
 Ele vai mostrar o que encontrou, o que pretende criar e o texto que quer
-acrescentar ao mandato. Só grava depois que você confirmar. No fim, entrega o
-prompt do dreaming para você agendar em **Agendado** (ChatGPT) ou
-**Programado** (Claude).
+acrescentar ao mandato. Só grava depois que você confirmar. No projeto do
+claude.ai, se ele não conseguir gravar sozinho, entrega os arquivos marcados
+como "não salvo" para você subir (apague a versão antiga antes de subir a
+nova). No fim, entrega o prompt do dreaming para você agendar em **Agendado**
+(ChatGPT) ou **Programado** (Claude desktop). No projeto do claude.ai sem
+agendamento, rode toda sexta numa conversa nova do projeto.
 
 ## Vindo da versão 0.1
 
